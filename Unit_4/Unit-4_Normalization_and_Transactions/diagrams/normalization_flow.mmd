@@ -1,0 +1,5 @@
+flowchart TD
+    A[UNF: Order_ID, Customer_ID, Customer_Name, Customer_Address, Product_ID, Product_Name, Quantity, Price] --> B[1NF: one atomic product per order row; composite key Order_ID + Product_ID]
+    B --> C[2NF: separate Orders, Products, and Order_Item to remove partial dependencies]
+    C --> D[3NF: separate Customer because Customer_ID determines Customer_Name and Customer_Address]
+    D --> E[Final tables: Customer, Orders, Product, Order_Item]
