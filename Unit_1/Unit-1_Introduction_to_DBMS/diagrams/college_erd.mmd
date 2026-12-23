@@ -1,0 +1,41 @@
+erDiagram
+    DEPARTMENT ||--o{ STUDENT : has
+    DEPARTMENT ||--o{ FACULTY : employs
+    DEPARTMENT ||--o{ COURSE : offers
+    FACULTY ||--o{ COURSE : teaches
+    STUDENT ||--o{ ENROLLMENT : makes
+    COURSE ||--o{ ENROLLMENT : receives
+
+    DEPARTMENT {
+        int Department_ID PK
+        string Department_Name UK
+        string Office_Location
+    }
+    STUDENT {
+        int Student_ID PK
+        string Student_Name
+        string Email UK
+        string Phone
+        int Department_ID FK
+    }
+    FACULTY {
+        int Faculty_ID PK
+        string Faculty_Name
+        string Email UK
+        string Designation
+        int Department_ID FK
+    }
+    COURSE {
+        int Course_ID PK
+        string Course_Name
+        int Credits
+        int Department_ID FK
+        int Faculty_ID FK
+    }
+    ENROLLMENT {
+        int Enrollment_ID PK
+        int Student_ID FK
+        int Course_ID FK
+        date Enrollment_Date
+        string Grade
+    }

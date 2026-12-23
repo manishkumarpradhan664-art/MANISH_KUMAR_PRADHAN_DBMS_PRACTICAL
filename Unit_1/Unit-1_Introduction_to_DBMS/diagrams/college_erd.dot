@@ -1,0 +1,16 @@
+digraph CollegeERD {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.55", ranksep="0.85", label="College Management System - ER Diagram", labelloc=t, fontsize=20, fontname="Arial"];
+  node [shape=record, style="rounded,filled", fillcolor="#F4F7FB", color="#355070", fontname="Arial", fontsize=10, margin="0.12,0.08"];
+  edge [color="#526D82", fontname="Arial", fontsize=9, arrowsize=0.8];
+  Department [label="{DEPARTMENT|PK Department_ID\lUK Department_Name\lOffice_Location\l}"];
+  Student [label="{STUDENT|PK Student_ID\lStudent_Name\lUK Email\lPhone\lFK Department_ID\l}"];
+  Faculty [label="{FACULTY|PK Faculty_ID\lFaculty_Name\lUK Email\lDesignation\lFK Department_ID\l}"];
+  Course [label="{COURSE|PK Course_ID\lCourse_Name\lCredits\lFK Department_ID\lFK Faculty_ID\l}"];
+  Enrollment [label="{ENROLLMENT|PK Enrollment_ID\lFK Student_ID\lFK Course_ID\lEnrollment_Date\lGrade\lUK(Student_ID, Course_ID)\l}"];
+  Department -> Student [label="1 to many"];
+  Department -> Faculty [label="1 to many"];
+  Department -> Course [label="1 to many"];
+  Faculty -> Course [label="1 to many"];
+  Student -> Enrollment [label="1 to many"];
+  Course -> Enrollment [label="1 to many"];
+}
