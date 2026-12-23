@@ -1,0 +1,10 @@
+digraph LibraryERD {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.65", ranksep="0.95", label="Library Management System - ER Diagram", labelloc=t, fontsize=20, fontname="Arial"];
+  node [shape=record, style="rounded,filled", fillcolor="#F4F7FB", color="#355070", fontname="Arial", fontsize=10, margin="0.12,0.08"];
+  edge [color="#526D82", fontname="Arial", fontsize=9, arrowsize=0.8];
+  Student [label="{STUDENT|PK Student_ID\lStudent_Name\lDepartment\l}"];
+  Book [label="{BOOK|PK Book_ID\lBook_Name\lAuthor\lPrice\l}"];
+  Issue [label="{ISSUE|PK Issue_ID\lFK Student_ID\lFK Book_ID\lIssue_Date\lUK(Student_ID, Book_ID, Issue_Date)\l}"];
+  Student -> Issue [label="1 to many"];
+  Book -> Issue [label="1 to many"];
+}

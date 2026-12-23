@@ -1,0 +1,20 @@
+erDiagram
+    STUDENT ||--o{ ISSUE : makes
+    BOOK ||--o{ ISSUE : appears_in
+    STUDENT {
+        int Student_ID PK
+        string Student_Name
+        string Department
+    }
+    BOOK {
+        int Book_ID PK
+        string Book_Name
+        string Author
+        decimal Price
+    }
+    ISSUE {
+        int Issue_ID PK
+        int Student_ID FK
+        int Book_ID FK
+        date Issue_Date
+    }
